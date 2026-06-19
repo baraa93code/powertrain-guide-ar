@@ -412,15 +412,31 @@
 
       .flow-svg {
         display: block;
-        min-width: 760px;
+        min-width: 720px;
         width: 100%;
         height: auto;
+      }
+
+      .tech-visual .flow-svg,
+      .card-visual .flow-svg {
+        min-width: 0;
+        height: 100%;
       }
 
       .node {
         fill: white;
         stroke: #aebdb7;
         stroke-width: 2;
+      }
+
+      .simple-node {
+        filter: drop-shadow(0 8px 18px rgba(23, 33, 31, 0.08));
+      }
+
+      .node-step {
+        fill: white;
+        font-size: 13px;
+        font-weight: 900;
       }
 
       .active-node .node {
@@ -482,12 +498,18 @@
       }
 
       .flow-label {
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 850;
         paint-order: stroke;
         stroke: #fbfcfa;
         stroke-width: 5;
         stroke-linejoin: round;
+      }
+
+      .schematic-hint {
+        fill: var(--muted);
+        font-size: 15px;
+        font-weight: 800;
       }
 
       .legend {
@@ -788,7 +810,7 @@
             <div class="kicker">رسم تفاعلي مبسط</div>
             <h2>اختر التقنية وشاهد مسار الطاقة إلى العجلات.</h2>
           </div>
-          <p>الألوان تعني نوع الطاقة: وقود، كهرباء، حركة ميكانيكية، هواء، أو عادم. الهدف هو فهم الصورة الكبيرة فقط.</p>
+          <p>كل رسم يقرأ من اليسار إلى اليمين: مصدر الطاقة، التحويل، ثم العجلات. الهدف هو رؤية القرار بسرعة لا حفظ تفاصيل هندسية.</p>
         </div>
 
         <div id="tabs" class="tabs"></div>
@@ -1065,6 +1087,58 @@
         }
       };
 
+      const simpleDiagrams = {
+        na: {
+          modes: [
+            ["المسار العام", "أبسط صورة: بنزين + هواء يدخلان إلى المحرك، والمحرك يرسل العزم عبر ناقل الحركة إلى العجلات.", ["fuel", "air", "engine", "trans", "wheels"], [["fuel", "engine", "fuel", "وقود"], ["air", "engine", "air", "هواء"], ["engine", "trans", "mechanical", "عزم"], ["trans", "wheels", "mechanical", "حركة"]]],
+            ["عند التسارع", "لا توجد مساعدة إضافية: المحرك يطلب وقوداً وهواء أكثر، لذلك يرتفع الصوت والاستهلاك.", ["fuel", "air", "engine", "trans", "wheels"], [["fuel", "engine", "fuel", "وقود أكثر"], ["air", "engine", "air", "هواء أكثر"], ["engine", "trans", "mechanical", "عزم أعلى"], ["trans", "wheels", "mechanical", "تسارع"]]]
+          ],
+          nodes: [["fuel", "خزان بنزين", "مصدر الطاقة", 55, 230, "fuel"], ["air", "هواء طبيعي", "بدون ضغط", 55, 72, "air"], ["engine", "محرك", "احتراق", 310, 150, "engine"], ["trans", "ناقل حركة", "يغير النسبة", 565, 150, "trans"], ["wheels", "العجلات", "حركة السيارة", 805, 150, "wheels"]]
+        },
+        turbo: {
+          modes: [
+            ["المسار العام", "مثل محرك البنزين، لكن الهواء يمر عبر تيربو يضغطه قبل دخوله للمحرك.", ["fuel", "air", "turbo", "engine", "trans", "wheels"], [["air", "turbo", "air", "هواء"], ["turbo", "engine", "air", "هواء مضغوط"], ["fuel", "engine", "fuel", "وقود"], ["engine", "trans", "mechanical", "عزم"], ["trans", "wheels", "mechanical", "حركة"]]],
+            ["دور العادم", "العادم الخارج من المحرك يدير التيربو، والتيربو يضغط الهواء الداخل. لذلك القوة أعلى لكن الحرارة والتعقيد أعلى.", ["fuel", "air", "turbo", "engine", "trans", "wheels"], [["engine", "turbo", "exhaust", "عادم يشغل"], ["air", "turbo", "air", "هواء"], ["turbo", "engine", "air", "ضغط"], ["fuel", "engine", "fuel", "وقود"], ["engine", "trans", "mechanical", "عزم"], ["trans", "wheels", "mechanical", "حركة"]]]
+          ],
+          nodes: [["fuel", "خزان بنزين", "مصدر الطاقة", 45, 236, "fuel"], ["air", "هواء", "دخول", 45, 74, "air"], ["turbo", "تيربو", "يضغط الهواء", 270, 74, "turbo"], ["engine", "محرك", "قوة أعلى", 495, 150, "engine"], ["trans", "ناقل", "نسبة", 695, 150, "trans"], ["wheels", "العجلات", "حركة", 850, 150, "wheels"]]
+        },
+        auto: {
+          modes: [
+            ["المسار العام", "المحرك يدور، محول العزم يجعل الانطلاق ناعماً، ثم تختار التروس الكوكبية نسبة مناسبة للعجلات.", ["engine", "converter", "gears", "wheels"], [["engine", "converter", "mechanical", "دوران"], ["converter", "gears", "mechanical", "عزم ناعم"], ["gears", "wheels", "mechanical", "نسبة مناسبة"]]],
+            ["تغيير السرعة", "القوابض الداخلية تختار مجموعة تروس مختلفة. لذلك تشعر أحياناً بتبديلة واضحة.", ["engine", "converter", "gears", "wheels"], [["engine", "converter", "mechanical", "دوران"], ["converter", "gears", "mechanical", "اختيار تروس"], ["gears", "wheels", "mechanical", "تبديلة"]]]
+          ],
+          nodes: [["engine", "محرك", "مصدر العزم", 80, 150, "engine"], ["converter", "محول عزم", "انطلاق ناعم", 320, 150, "converter"], ["gears", "تروس كوكبية", "نسب ثابتة", 560, 150, "gear"], ["wheels", "العجلات", "حركة", 800, 150, "wheels"]]
+        },
+        cvt: {
+          modes: [
+            ["المسار العام", "بدلاً من تروس ثابتة، يوجد حزام بين بكرتين يتغير قطرهما باستمرار.", ["engine", "pulleys", "final", "wheels"], [["engine", "pulleys", "mechanical", "دوران"], ["pulleys", "final", "mechanical", "نسبة متغيرة"], ["final", "wheels", "mechanical", "حركة"]]],
+            ["لماذا الإحساس مختلف؟", "السيارة تزيد سرعتها بينما يحافظ المحرك على دوران شبه ثابت، لذلك لا تشعر بتبديلات تقليدية.", ["engine", "pulleys", "final", "wheels"], [["engine", "pulleys", "mechanical", "دوران ثابت"], ["pulleys", "final", "mechanical", "تغيير سلس"], ["final", "wheels", "mechanical", "سرعة أعلى"]]]
+          ],
+          nodes: [["engine", "محرك", "مصدر العزم", 80, 150, "engine"], ["pulleys", "بكرتان + حزام", "النسبة تتغير", 320, 150, "cvt"], ["final", "دفرنس", "توزيع الحركة", 570, 150, "gear"], ["wheels", "العجلات", "حركة", 810, 150, "wheels"]]
+        },
+        ecvt: {
+          modes: [
+            ["قيادة عادية", "البنزين والكهرباء يعملان معاً عبر ترس تقسيم الطاقة. لا يوجد حزام CVT.", ["fuel", "engine", "split", "battery", "motor", "wheels"], [["fuel", "engine", "fuel", "وقود"], ["engine", "split", "mechanical", "عزم"], ["battery", "motor", "electric", "كهرباء"], ["split", "motor", "mechanical", "دمج"], ["motor", "wheels", "mechanical", "حركة"]]],
+            ["فرملة", "عند التباطؤ، المحرك الكهربائي يعمل كمولد ويعيد جزءاً من الطاقة إلى البطارية.", ["wheels", "motor", "battery"], [["wheels", "motor", "mechanical", "حركة راجعة"], ["motor", "battery", "electric", "شحن"]]]
+          ],
+          nodes: [["fuel", "وقود", "بنزين", 50, 78, "fuel"], ["engine", "محرك", "احتراق", 235, 78, "engine"], ["split", "ترس تقسيم", "قلب النظام", 420, 78, "split"], ["battery", "بطارية صغيرة", "مساعدة", 235, 258, "battery"], ["motor", "محرك كهربائي", "دفع/توليد", 590, 168, "motor"], ["wheels", "العجلات", "حركة", 805, 168, "wheels"]]
+        },
+        phev: {
+          modes: [
+            ["داخل المدينة", "إذا كان مشحوناً، يعمل مثل سيارة كهربائية لمسافة يومية قصيرة.", ["plug", "battery", "motor", "wheels"], [["plug", "battery", "electric", "شحن"], ["battery", "motor", "electric", "كهرباء"], ["motor", "wheels", "mechanical", "حركة"]]],
+            ["رحلة طويلة", "عندما تقل البطارية أو تطلب قوة عالية، يعمل محرك البنزين كمسار ثانٍ.", ["fuel", "engine", "battery", "motor", "wheels"], [["fuel", "engine", "fuel", "وقود"], ["engine", "motor", "mechanical", "مساندة"], ["battery", "motor", "electric", "كهرباء"], ["motor", "wheels", "mechanical", "حركة"]]]
+          ],
+          nodes: [["plug", "قابس شحن", "من الشبكة", 55, 250, "plug"], ["battery", "بطارية كبيرة", "مدى كهربائي", 275, 250, "battery"], ["fuel", "وقود", "للرحلات", 55, 70, "fuel"], ["engine", "محرك بنزين", "احتياطي", 275, 70, "engine"], ["motor", "نظام دفع هجين", "يدمج الاثنين", 535, 160, "hybrid"], ["wheels", "العجلات", "حركة", 805, 160, "wheels"]]
+        },
+        bev: {
+          modes: [
+            ["قيادة", "الكهرباء المخزنة في البطارية تذهب إلى المحرك، ثم ترس بسيط يحرك العجلات.", ["battery", "inverter", "motor", "gear", "wheels"], [["battery", "inverter", "electric", "كهرباء"], ["inverter", "motor", "electric", "تحكم"], ["motor", "gear", "mechanical", "عزم"], ["gear", "wheels", "mechanical", "حركة"]]],
+            ["شحن وفرملة", "نفس البطارية تستقبل الطاقة من الشاحن، وتستقبل جزءاً من طاقة الفرملة عند التباطؤ.", ["plug", "battery", "motor", "wheels"], [["plug", "battery", "electric", "شحن"], ["battery", "motor", "electric", "قيادة"], ["wheels", "motor", "mechanical", "فرملة"], ["motor", "battery", "electric", "استرجاع"]]]
+          ],
+          nodes: [["plug", "قابس شحن", "من الشبكة", 55, 250, "plug"], ["battery", "بطارية كبيرة", "مصدر الطاقة", 235, 160, "battery"], ["inverter", "إنفرتر", "يدير الكهرباء", 425, 160, "inverter"], ["motor", "محرك كهربائي", "عزم فوري", 615, 160, "motor"], ["gear", "ترس بسيط", "تخفيض", 775, 160, "gear"], ["wheels", "العجلات", "حركة", 895, 160, "wheels"]]
+        }
+      };
+
       const rows = [
         ["مصدر الطاقة", { na: "بنزين", turbo: "بنزين + عادم يشغل التيربو", auto: "يعتمد على المحرك", cvt: "يعتمد على المحرك", ecvt: "بنزين + بطارية صغيرة", phev: "كهرباء + بنزين", bev: "كهرباء فقط" }],
         ["أفضل استخدام", { na: "بساطة وتكلفة أقل", turbo: "قوة من محرك أصغر", auto: "تحمل وقطر", cvt: "اقتصاد وهدوء", ecvt: "مدينة واستخدام مختلط", phev: "شحن يومي وسفر أحياناً", bev: "شحن متوفر ومدن" }],
@@ -1099,7 +1173,7 @@
 
       function render() {
         const tech = currentTech();
-        const diagram = diagrams[selected];
+        const diagram = simpleDiagrams[selected];
         const mode = diagram.modes[modeIndex] || diagram.modes[0];
 
         tabsEl.innerHTML = techs.map((item) => `
@@ -1155,7 +1229,138 @@
         flowEl.innerHTML = flowSvg(diagram.nodes, mode);
       }
 
+      function simpleSchematicSvg(nodes, mode, options = {}) {
+        const active = new Set(mode[2]);
+        const lines = mode[3];
+        const w = 150;
+        const h = 104;
+        const viewBox = "0 0 1080 430";
+        const showLabels = !options.compact;
+        const defs = `
+          <defs>
+            ${["fuel", "electric", "mechanical", "exhaust", "air"].map((type) => `
+              <marker id="simple-arrow-${type}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                <path class="${type}" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            `).join("")}
+          </defs>
+        `;
+        const byId = Object.fromEntries(nodes.map((node) => [node[0], node]));
+        const paths = lines.map(([fromId, toId, type, label], index) => {
+          const from = byId[fromId];
+          const to = byId[toId];
+          if (!from || !to) return "";
+          const [x1, y1] = connectionPoint(from, to, w, h);
+          const [x2, y2] = connectionPoint(to, from, w, h);
+          const midX = (x1 + x2) / 2;
+          const midY = (y1 + y2) / 2;
+          const arc = x2 < x1 ? -80 : Math.abs(y2 - y1) > 120 ? 28 : 0;
+          const d = `M ${x1} ${y1} C ${midX} ${y1 + arc}, ${midX} ${y2 + arc}, ${x2} ${y2}`;
+          const labelY = midY + arc / 2 - 12 - (index % 2) * 8;
+          return `
+            <path class="flow ${type}" d="${d}" marker-end="url(#simple-arrow-${type})"></path>
+            ${showLabels ? `<text class="flow-label ${type}" x="${midX}" y="${labelY}" text-anchor="middle">${esc(label)}</text>` : ""}
+          `;
+        }).join("");
+
+        const nodeMarkup = nodes.map((node, index) => {
+          const [id, label, sub, x, y, type = "mechanical"] = node;
+          const isActive = active.has(id);
+          const [stroke, fill] = nodePalette(type);
+          return `
+            <g class="${isActive ? "active-node" : ""}" opacity="${isActive ? "1" : "0.34"}" transform="translate(${x} ${y})">
+              <rect class="node simple-node" x="0" y="0" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${isActive ? 3 : 2}"></rect>
+              <rect x="0" y="0" width="${w}" height="10" rx="10" fill="${stroke}"></rect>
+              <circle cx="22" cy="24" r="15" fill="${stroke}"></circle>
+              <text class="node-step" x="22" y="29" text-anchor="middle">${index + 1}</text>
+              ${nodeIcon(type, stroke)}
+              <text class="node-title" x="${w / 2}" y="72" text-anchor="middle">${esc(label)}</text>
+              <text class="node-sub" x="${w / 2}" y="92" text-anchor="middle">${esc(sub)}</text>
+            </g>
+          `;
+        }).join("");
+
+        const hint = options.compact ? "" : `<text class="schematic-hint" x="540" y="34" text-anchor="middle">اقرأ الرسم من اليسار إلى اليمين: مصدر الطاقة ← التحويل ← العجلات</text>`;
+        return `<svg class="flow-svg" viewBox="${viewBox}" role="img" aria-label="${esc(options.ariaLabel || "رسم مبسط لمسار الطاقة")}" direction="rtl">${defs}<rect width="1080" height="430" fill="#fbfcfa"></rect>${hint}${paths}${nodeMarkup}</svg>`;
+      }
+
+      function connectionPoint(from, to, w, h) {
+        const fromCx = from[3] + w / 2;
+        const fromCy = from[4] + h / 2;
+        const toCx = to[3] + w / 2;
+        const toCy = to[4] + h / 2;
+        const dx = toCx - fromCx;
+        const dy = toCy - fromCy;
+        if (Math.abs(dx) >= Math.abs(dy)) {
+          return [dx >= 0 ? from[3] + w : from[3], fromCy];
+        }
+        return [fromCx, dy >= 0 ? from[4] + h : from[4]];
+      }
+
+      function nodePalette(type) {
+        const colors = {
+          fuel: ["#1f6b55", "#f3fbf7"],
+          air: ["#246a96", "#f2f8fc"],
+          turbo: ["#246a96", "#f2f8fc"],
+          engine: ["#1f6b55", "#f3fbf7"],
+          trans: ["#54605d", "#fbfcfa"],
+          converter: ["#54605d", "#fbfcfa"],
+          gear: ["#54605d", "#fbfcfa"],
+          cvt: ["#246a96", "#f2f8fc"],
+          split: ["#54605d", "#fbfcfa"],
+          battery: ["#c58d12", "#fff9e8"],
+          plug: ["#246a96", "#f2f8fc"],
+          inverter: ["#c58d12", "#fff9e8"],
+          motor: ["#c58d12", "#fff9e8"],
+          hybrid: ["#c58d12", "#fff9e8"],
+          wheels: ["#17211f", "#fbfcfa"]
+        };
+        return colors[type] || colors.gear;
+      }
+
+      function nodeIcon(type, color) {
+        const stroke = `stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"`;
+        if (type === "fuel") {
+          return `<g transform="translate(58 20)"><rect x="8" y="8" width="34" height="34" rx="5" fill="none" ${stroke}></rect><path d="M42 18 H54 V34 C54 42 62 42 62 34 V20" fill="none" ${stroke}></path><path d="M16 17 H34" ${stroke}></path></g>`;
+        }
+        if (type === "air") {
+          return `<g transform="translate(52 24)"><path d="M0 0 H58" ${stroke}></path><path d="M12 14 H64" ${stroke}></path><path d="M2 28 H46" ${stroke}></path></g>`;
+        }
+        if (type === "turbo") {
+          return `<g transform="translate(48 17)"><circle cx="24" cy="24" r="21" fill="none" ${stroke}></circle><circle cx="58" cy="24" r="21" fill="none" ${stroke}></circle><path d="M24 8 C42 18 42 30 24 40" fill="none" ${stroke}></path><path d="M58 8 C76 18 76 30 58 40" fill="none" ${stroke}></path></g>`;
+        }
+        if (type === "engine") {
+          return `<g transform="translate(48 18)"><rect x="8" y="14" width="62" height="32" rx="6" fill="none" ${stroke}></rect><path d="M20 14 V4 M36 14 V4 M52 14 V4" ${stroke}></path><path d="M0 27 H8 M70 27 H78" ${stroke}></path></g>`;
+        }
+        if (type === "battery") {
+          return `<g transform="translate(46 22)"><rect x="0" y="8" width="70" height="30" rx="5" fill="none" ${stroke}></rect><path d="M70 18 H80 V28 H70" fill="none" ${stroke}></path><path d="M14 16 V30 M30 16 V30 M46 16 V30" ${stroke}></path></g>`;
+        }
+        if (type === "plug") {
+          return `<g transform="translate(54 17)"><path d="M20 4 V22 M40 4 V22" ${stroke}></path><path d="M10 22 H50 V34 C50 46 10 46 10 34 Z" fill="none" ${stroke}></path><path d="M30 44 V58" ${stroke}></path></g>`;
+        }
+        if (type === "inverter") {
+          return `<g transform="translate(50 17)"><rect x="8" y="10" width="58" height="38" rx="6" fill="none" ${stroke}></rect><path d="M22 34 L34 18 L34 31 L50 22" fill="none" ${stroke}></path></g>`;
+        }
+        if (type === "motor") {
+          return `<g transform="translate(52 15)"><circle cx="36" cy="32" r="28" fill="none" ${stroke}></circle><text x="36" y="40" text-anchor="middle" font-size="24" font-weight="900" fill="${color}">M</text></g>`;
+        }
+        if (type === "hybrid") {
+          return `<g transform="translate(45 17)"><circle cx="28" cy="30" r="24" fill="none" ${stroke}></circle><circle cx="60" cy="30" r="24" fill="none" ${stroke}></circle><path d="M44 13 V47" ${stroke}></path></g>`;
+        }
+        if (type === "wheels") {
+          return `<g transform="translate(45 20)"><circle cx="24" cy="28" r="22" fill="none" ${stroke}></circle><circle cx="72" cy="28" r="22" fill="none" ${stroke}></circle><circle cx="24" cy="28" r="7" fill="${color}"></circle><circle cx="72" cy="28" r="7" fill="${color}"></circle></g>`;
+        }
+        if (type === "cvt") {
+          return `<g transform="translate(42 19)"><path d="M20 0 L42 28 L20 56" fill="none" ${stroke}></path><path d="M78 0 L56 28 L78 56" fill="none" ${stroke}></path><path d="M30 10 C44 0 54 0 68 10 M30 46 C44 56 54 56 68 46" fill="none" ${stroke}></path></g>`;
+        }
+        if (type === "split") {
+          return `<g transform="translate(50 14)"><circle cx="36" cy="34" r="30" fill="none" ${stroke}></circle><circle cx="36" cy="34" r="9" fill="none" ${stroke}></circle><circle cx="20" cy="34" r="6" fill="${color}"></circle><circle cx="52" cy="34" r="6" fill="${color}"></circle><circle cx="36" cy="18" r="6" fill="${color}"></circle></g>`;
+        }
+        return `<g transform="translate(52 15)"><circle cx="36" cy="34" r="29" fill="none" ${stroke}></circle><path d="M36 8 V60 M10 34 H62 M17 15 L55 53 M55 15 L17 53" ${stroke}></path></g>`;
+      }
+
       function flowSvg(nodes, mode) {
+        return simpleSchematicSvg(nodes, mode, { ariaLabel: "رسم مبسط لمسار الطاقة" });
         const active = new Set(mode[2]);
         const lines = mode[3];
         const byId = Object.fromEntries(nodes.map((node) => [node[0], node]));
@@ -1238,7 +1443,23 @@
         `).join("");
       }
 
+      function simpleIllustration(kind, label) {
+        const pictureToTech = {
+          engine: "na",
+          turbo: "turbo",
+          auto: "auto",
+          cvt: "cvt",
+          ecvt: "ecvt",
+          phev: "phev",
+          bev: "bev"
+        };
+        const id = pictureToTech[kind] || kind;
+        const diagram = simpleDiagrams[id] || simpleDiagrams.na;
+        return simpleSchematicSvg(diagram.nodes, diagram.modes[0], { compact: true, ariaLabel: label });
+      }
+
       function illustration(kind, label) {
+        return simpleIllustration(kind, label);
         const title = esc(label);
         const start = `<svg viewBox="0 0 760 360" role="img" aria-label="${title}" direction="rtl"><rect width="760" height="360" fill="#edf5f2"></rect>`;
         const end = `</svg>`;
