@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>دليل تنفيذي مبسط لأنظمة دفع السيارات</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f8f5;
+        --card: #ffffff;
+        --soft: #edf5f2;
+        --ink: #17211f;
+        --muted: #5d6b66;
+        --line: #d6dfda;
+        --green: #1f6b55;
+        --blue: #246a96;
+        --amber: #c58d12;
+        --red: #b24a38;
+        --gray: #54605d;
+        --shadow: 0 16px 45px rgba(20, 35, 31, 0.1);
+        --radius: 8px;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.65;
+      }
+
+      a {
+        color: var(--blue);
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px clamp(16px, 5vw, 70px);
+        border-bottom: 1px solid rgba(23, 33, 31, 0.09);
+        background: rgba(246, 248, 245, 0.94);
+        backdrop-filter: blur(12px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius);
+        background: linear-gradient(135deg, var(--green), var(--blue));
+        color: white;
+        font-weight: 900;
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .nav a {
+        padding: 8px 10px;
+        border-radius: var(--radius);
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+
+      .nav a:hover {
+        background: var(--soft);
+      }
+
+      .hero {
+        padding: clamp(30px, 7vw, 80px) clamp(16px, 5vw, 70px) 44px;
+        background:
+          linear-gradient(130deg, rgba(31, 107, 85, 0.14), transparent 48%),
+          linear-gradient(245deg, rgba(36, 106, 150, 0.14), transparent 45%),
+          #fbfcfa;
+        border-bottom: 1px solid rgba(23, 33, 31, 0.08);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(330px, 0.95fr);
+        gap: clamp(24px, 5vw, 58px);
+        align-items: center;
+        max-width: 1220px;
+        margin: 0 auto;
+      }
+
+      .eyebrow,
+      .kicker {
+        color: var(--green);
+        font-weight: 850;
+        letter-spacing: 0.04em;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        padding: 6px 11px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: white;
+        font-size: 0.92rem;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.18;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin-top: 18px;
+        font-size: clamp(2.3rem, 6.6vw, 5.15rem);
+      }
+
+      .lead {
+        max-width: 720px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 1.7vw, 1.24rem);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: white;
+        color: var(--ink);
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .button.primary {
+        border-color: var(--green);
+        background: var(--green);
+        color: white;
+      }
+
+      .hero-picture,
+      .panel,
+      .summary-card,
+      .tech-card,
+      .video-card,
+      .term {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--card);
+        box-shadow: 0 10px 30px rgba(23, 33, 31, 0.055);
+      }
+
+      .hero-picture {
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-picture svg {
+        display: block;
+        width: 100%;
+        min-height: 340px;
+      }
+
+      main,
+      footer {
+        width: min(1220px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      section {
+        padding: clamp(40px, 7vw, 76px) 0;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 20px;
+      }
+
+      .section-head p {
+        max-width: 680px;
+        margin: 10px 0 0;
+        color: var(--muted);
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .summary-card {
+        padding: 18px;
+      }
+
+      .summary-card strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.05rem;
+      }
+
+      .summary-card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .executive-note {
+        margin-top: 14px;
+        padding: 18px;
+        border: 1px solid #e7d69d;
+        border-radius: var(--radius);
+        background: #fff9e8;
+        color: #554111;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(115px, 1fr));
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .tab {
+        min-height: 68px;
+        padding: 11px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: white;
+        color: var(--ink);
+        text-align: right;
+        cursor: pointer;
+      }
+
+      .tab small {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      .tab.active {
+        border-color: var(--green);
+        background: var(--soft);
+        box-shadow: inset 0 0 0 2px rgba(31, 107, 85, 0.14);
+      }
+
+      .explorer {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 18px;
+      }
+
+      .tech-detail {
+        overflow: hidden;
+      }
+
+      .tech-visual {
+        min-height: 220px;
+        border-bottom: 1px solid var(--line);
+        background: var(--soft);
+      }
+
+      .tech-visual svg {
+        display: block;
+        width: 100%;
+        min-height: 220px;
+      }
+
+      .tech-body,
+      .diagram-panel {
+        padding: 18px;
+      }
+
+      .decision {
+        margin: 14px 0;
+        padding: 14px;
+        border-radius: var(--radius);
+        background: #edf5f2;
+        color: #164b3d;
+        font-weight: 800;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .metric {
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fbfcfa;
+      }
+
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 0.84rem;
+        font-weight: 850;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 5px;
+      }
+
+      .pros-cons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .box {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fbfcfa;
+      }
+
+      .box h4 {
+        margin: 0 0 8px;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0 18px 0 0;
+      }
+
+      li + li {
+        margin-top: 6px;
+      }
+
+      .mode-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0;
+      }
+
+      .mode {
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: white;
+        color: var(--ink);
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .mode.active {
+        border-color: var(--blue);
+        background: #e8f1f7;
+        color: var(--blue);
+      }
+
+      .diagram-desc {
+        min-height: 48px;
+        color: var(--muted);
+      }
+
+      .flow-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fbfcfa;
+        direction: ltr;
+      }
+
+      .flow-svg {
+        display: block;
+        min-width: 760px;
+        width: 100%;
+        height: auto;
+      }
+
+      .node {
+        fill: white;
+        stroke: #aebdb7;
+        stroke-width: 2;
+      }
+
+      .active-node .node {
+        fill: #eef7f3;
+        stroke: var(--green);
+        stroke-width: 3;
+      }
+
+      .node-title {
+        fill: var(--ink);
+        font-size: 16px;
+        font-weight: 850;
+      }
+
+      .node-sub {
+        fill: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .flow {
+        fill: none;
+        stroke-width: 7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 15 15;
+        animation: move 1.35s linear infinite;
+      }
+
+      @keyframes move {
+        to {
+          stroke-dashoffset: -30;
+        }
+      }
+
+      .fuel {
+        stroke: var(--green);
+        fill: var(--green);
+      }
+
+      .electric {
+        stroke: var(--amber);
+        fill: var(--amber);
+      }
+
+      .mechanical {
+        stroke: var(--gray);
+        fill: var(--gray);
+      }
+
+      .exhaust {
+        stroke: var(--red);
+        fill: var(--red);
+      }
+
+      .air {
+        stroke: var(--blue);
+        fill: var(--blue);
+      }
+
+      .flow-label {
+        font-size: 12px;
+        font-weight: 850;
+        paint-order: stroke;
+        stroke: #fbfcfa;
+        stroke-width: 5;
+        stroke-linejoin: round;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .legend i {
+        width: 18px;
+        height: 5px;
+        border-radius: 99px;
+        background: currentColor;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: white;
+      }
+
+      table {
+        width: 100%;
+        min-width: 980px;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 13px;
+        border-bottom: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+        vertical-align: top;
+        text-align: right;
+      }
+
+      th {
+        position: sticky;
+        top: 66px;
+        z-index: 1;
+        background: #edf5f2;
+        font-size: 0.92rem;
+      }
+
+      th:first-child,
+      td:first-child {
+        position: sticky;
+        right: 0;
+        z-index: 2;
+        width: 150px;
+        background: #fbfcfa;
+        font-weight: 850;
+      }
+
+      th:first-child {
+        z-index: 3;
+        background: #dfeee8;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .tech-card {
+        overflow: hidden;
+      }
+
+      .card-visual {
+        min-height: 155px;
+        border-bottom: 1px solid var(--line);
+        background: var(--soft);
+      }
+
+      .card-visual svg {
+        display: block;
+        width: 100%;
+        height: 170px;
+      }
+
+      .card-body {
+        padding: 15px;
+      }
+
+      .card-body p {
+        color: var(--muted);
+      }
+
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .video-card {
+        overflow: hidden;
+      }
+
+      .video-frame {
+        aspect-ratio: 16 / 9;
+        background: #dfe8e4;
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+
+      .video-body {
+        padding: 14px;
+      }
+
+      .glossary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .term {
+        padding: 16px;
+      }
+
+      .term p {
+        margin: 6px 0 0;
+        color: var(--muted);
+      }
+
+      .source-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .source-list li {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: white;
+      }
+
+      footer {
+        padding: 30px 0 54px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+      }
+
+      @media (max-width: 1040px) {
+        .hero-grid,
+        .explorer {
+          grid-template-columns: 1fr;
+        }
+
+        .tabs {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .summary-grid,
+        .cards,
+        .glossary {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topbar {
+          position: static;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .tabs {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .summary-grid,
+        .metrics,
+        .pros-cons,
+        .cards,
+        .video-grid,
+        .glossary,
+        .source-list {
+          grid-template-columns: 1fr;
+        }
+
+        th {
+          top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="topbar" aria-label="التنقل الرئيسي">
+      <div class="brand">
+        <span class="brand-mark">PT</span>
+        <span>دليل أنظمة الدفع</span>
+      </div>
+      <div class="nav">
+        <a href="#summary">الخلاصة</a>
+        <a href="#interactive">الرسم التفاعلي</a>
+        <a href="#comparison">المقارنة</a>
+        <a href="#videos">الفيديوهات</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">نسخة مبسطة لصانع قرار تنفيذي</span>
+          <h1>كيف تختار تقنية دفع السيارة بدون الدخول في التفاصيل الهندسية؟</h1>
+          <p class="lead">
+            الفكرة كلها بسيطة: هناك مصدر طاقة، جهاز يحول الطاقة إلى حركة، ثم طريق ينقل الحركة إلى العجلات. القرار التنفيذي ليس "ما التقنية الأذكى؟" بل "ما التقنية الأنسب لنمط الاستخدام والبنية التحتية والتكلفة؟"
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#summary">ابدأ بالخلاصة</a>
+            <a class="button" href="#interactive">شاهد تدفق الطاقة</a>
+          </div>
+        </div>
+        <div class="hero-picture" role="img" aria-label="صورة مبسطة لمسار الطاقة داخل السيارة">
+          <svg viewBox="0 0 740 430" aria-hidden="true">
+            <rect width="740" height="430" fill="#fbfcfa"></rect>
+            <path d="M70 250 C112 170 200 130 326 138 L438 144 C536 151 616 190 674 250 L704 292 L42 292 Z" fill="#e6f1ee" stroke="#9eb3ab" stroke-width="4"></path>
+            <path d="M154 164 H322 L370 222 H104 C114 196 130 175 154 164 Z" fill="#fff" stroke="#9eb3ab" stroke-width="3"></path>
+            <path d="M392 166 H492 C548 172 594 192 632 222 H414 Z" fill="#fff" stroke="#9eb3ab" stroke-width="3"></path>
+            <circle cx="178" cy="304" r="54" fill="#17211f"></circle>
+            <circle cx="178" cy="304" r="24" fill="#f6f8f5" stroke="#9eb3ab" stroke-width="8"></circle>
+            <circle cx="578" cy="304" r="54" fill="#17211f"></circle>
+            <circle cx="578" cy="304" r="24" fill="#f6f8f5" stroke="#9eb3ab" stroke-width="8"></circle>
+            <rect x="122" y="230" width="132" height="54" rx="8" fill="#d9eee8" stroke="#1f6b55" stroke-width="3"></rect>
+            <text x="188" y="263" text-anchor="middle" font-size="18" font-weight="800" fill="#164b3d">طاقة</text>
+            <rect x="300" y="230" width="132" height="54" rx="8" fill="#e7f1f8" stroke="#246a96" stroke-width="3"></rect>
+            <text x="366" y="263" text-anchor="middle" font-size="18" font-weight="800" fill="#1d5274">تحويل</text>
+            <rect x="478" y="230" width="132" height="54" rx="8" fill="#fff5d9" stroke="#c58d12" stroke-width="3"></rect>
+            <text x="544" y="263" text-anchor="middle" font-size="18" font-weight="800" fill="#61470a">عجلات</text>
+            <path d="M254 257 H300" stroke="#54605d" stroke-width="8" stroke-linecap="round"></path>
+            <path d="M432 257 H478" stroke="#54605d" stroke-width="8" stroke-linecap="round"></path>
+            <text x="370" y="382" text-anchor="middle" font-size="18" font-weight="800" fill="#5d6b66">كل الأنظمة تختلف في المسار، لكنها تنتهي عند نفس الهدف: تحريك العجلات.</text>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="summary">
+        <div class="section-head">
+          <div>
+            <div class="kicker">الخلاصة التنفيذية</div>
+            <h2>قرار سريع في أقل من دقيقة.</h2>
+          </div>
+          <p>هذه ليست محاضرة هندسية. هذه خريطة قرار: أين تكون التقنية قوية، وأين تصبح مكلفة أو غير مناسبة.</p>
+        </div>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <strong>لأقل مخاطرة تشغيلية</strong>
+            <p>البنزين العادي والناقل الأوتوماتيكي التقليدي مفهومان، سهلان في الخدمة، لكنهما ليسا الأفضل في الاستهلاك.</p>
+          </article>
+          <article class="summary-card">
+            <strong>لأفضل توازن عام</strong>
+            <p>الهجين من نوع Toyota eCVT ممتاز للاستخدام المختلط والمدينة: استهلاك منخفض وتجربة قيادة سهلة.</p>
+          </article>
+          <article class="summary-card">
+            <strong>إذا توجد بنية شحن</strong>
+            <p>السيارة الكهربائية تقلل الصيانة وتقدم تجربة ممتازة، لكن نجاحها يعتمد على الشحن والمدى والطقس.</p>
+          </article>
+          <article class="summary-card">
+            <strong>إذا لا يتم الشحن يومياً</strong>
+            <p>الهجين القابل للشحن يفقد جزءاً كبيراً من قيمته إذا استخدم كسيارة بنزين فقط.</p>
+          </article>
+        </div>
+        <div class="executive-note">
+          <strong>قاعدة ذهبية:</strong> لا تختار التقنية بناءً على الاسم. اخترها بناءً على نمط الرحلات، توفر الشحن، تكلفة الصيانة، وقبول السائقين لشعور القيادة.
+        </div>
+      </section>
+
+      <section id="interactive">
+        <div class="section-head">
+          <div>
+            <div class="kicker">رسم تفاعلي مبسط</div>
+            <h2>اختر التقنية وشاهد مسار الطاقة إلى العجلات.</h2>
+          </div>
+          <p>الألوان تعني نوع الطاقة: وقود، كهرباء، حركة ميكانيكية، هواء، أو عادم. الهدف هو فهم الصورة الكبيرة فقط.</p>
+        </div>
+
+        <div id="tabs" class="tabs"></div>
+
+        <div class="explorer">
+          <article id="techDetail" class="panel tech-detail" aria-live="polite"></article>
+          <article class="panel diagram-panel">
+            <div class="kicker">مسار الطاقة</div>
+            <h3 id="diagramTitle"></h3>
+            <div id="modes" class="mode-row"></div>
+            <p id="diagramDesc" class="diagram-desc"></p>
+            <div class="flow-wrap">
+              <div id="flow"></div>
+            </div>
+            <div class="legend">
+              <span style="color: var(--green)"><i></i>وقود</span>
+              <span style="color: var(--amber)"><i></i>كهرباء</span>
+              <span style="color: var(--gray)"><i></i>حركة ميكانيكية</span>
+              <span style="color: var(--blue)"><i></i>هواء</span>
+              <span style="color: var(--red)"><i></i>عادم/حرارة</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="comparison">
+        <div class="section-head">
+          <div>
+            <div class="kicker">مقارنة تنفيذية</div>
+            <h2>المزايا والمخاطر في جدول واحد.</h2>
+          </div>
+          <p>الأرقام تقريبية وتختلف حسب حجم السيارة، أسلوب القيادة، حرارة الجو، وسرعة الطريق.</p>
+        </div>
+        <div id="comparisonTable" class="table-wrap"></div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <div class="kicker">صور مبسطة</div>
+            <h2>كل تقنية بجملة قرار واحدة.</h2>
+          </div>
+        </div>
+        <div id="cards" class="cards"></div>
+      </section>
+
+      <section id="videos">
+        <div class="section-head">
+          <div>
+            <div class="kicker">فيديوهات للتعمق</div>
+            <h2>اختياري: فيديو قصير لكل تقنية.</h2>
+          </div>
+          <p>الصفحة تعمل كملف HTML واحد. الفيديوهات تحتاج إنترنت لأنها تأتي من YouTube.</p>
+        </div>
+        <div id="videosGrid" class="video-grid"></div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <div class="kicker">مصطلحات سريعة</div>
+            <h2>أربع كلمات تكفي للفهم.</h2>
+          </div>
+        </div>
+        <div class="glossary">
+          <article class="term">
+            <strong>العزم</strong>
+            <p>قوة اللف التي تدفع العجلات. عزم أعلى يعني انطلاق أسهل.</p>
+          </article>
+          <article class="term">
+            <strong>النسبة</strong>
+            <p>طريقة لموازنة القوة والسرعة. نسبة منخفضة للانطلاق، ونسبة عالية للسرعات.</p>
+          </article>
+          <article class="term">
+            <strong>الاسترجاع</strong>
+            <p>تحويل جزء من طاقة التباطؤ إلى كهرباء بدلاً من ضياعها كحرارة.</p>
+          </article>
+          <article class="term">
+            <strong>MPGe</strong>
+            <p>مقياس يقارن استهلاك الكهرباء بالطاقة المكافئة في البنزين.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <div class="kicker">مراجع المخططات</div>
+            <h2>المخططات مرسومة من جديد وليست صوراً منسوخة.</h2>
+          </div>
+          <p>استخدمت هذه المراجع لفهم ترتيب المكونات، ثم أعدت رسمها كرسوم SVG مبسطة داخل الملف.</p>
+        </div>
+        <ul class="source-list">
+          <li><a href="https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work" target="_blank" rel="noopener">DOE AFDC: مكونات السيارة الكهربائية بالكامل</a></li>
+          <li><a href="https://afdc.energy.gov/vehicles/how-do-plug-in-hybrid-electric-cars-work" target="_blank" rel="noopener">DOE AFDC: مكونات الهجين القابل للشحن</a></li>
+          <li><a href="https://www.garrettmotion.com/wp-content/uploads/2019/10/GAM_Turbo-Tech-101_BASIC.pdf" target="_blank" rel="noopener">Garrett: مخطط نظام التيربو</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Hybrid_Synergy_Drive" target="_blank" rel="noopener">Hybrid Synergy Drive: MG1 وMG2 وترس تقسيم الطاقة</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Continuously_variable_transmission" target="_blank" rel="noopener">CVT: البكرات متغيرة القطر والحزام</a></li>
+          <li><a href="https://media.defense.gov/2014/jun/20/2002655906/-1/-1/1/140620-n-zz182-6550.pdf" target="_blank" rel="noopener">NAVEDTRA: محول العزم والتروس الكوكبية في الناقل الأوتوماتيكي</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      ملف واحد فقط: HTML + CSS + JavaScript. يمكن إرساله كمرفق وفتحه مباشرة في المتصفح. الصور والرسوم داخل الملف، أما الفيديوهات فتحتاج اتصالاً بالإنترنت.
+    </footer>
+
+    <script>
+      const techs = [
+        {
+          id: "na",
+          group: "محرك",
+          short: "تنفس طبيعي",
+          name: "محرك بنزين بتنفس طبيعي",
+          picture: "engine",
+          decision: "مناسب عندما تكون البساطة وتكلفة الصيانة أهم من أعلى كفاءة.",
+          idea: "يدخل الهواء للمحرك بضغط الجو الطبيعي، ثم يحترق مع الوقود لتحريك المكابس.",
+          economy: "تقريباً 9-15 كم/لتر",
+          complexity: "منخفضة إلى متوسطة",
+          maintenance: "زيوت، فلاتر، بواجي، أحزمة أو سلسلة توقيت",
+          feel: "استجابة خطية ومباشرة",
+          pros: ["تصميم مفهوم وسهل الخدمة", "استجابة طبيعية بدون تأخير تيربو", "مخاطر حرارة وضغط أقل"],
+          cons: ["قوة أقل من نفس الحجم", "استهلاك أعلى من بعض البدائل", "يتأثر أكثر بالمرتفعات"],
+          video: ["ZQvfHyfgBtA", "كيف يعمل محرك السيارة؟", "https://www.youtube.com/watch?v=ZQvfHyfgBtA"]
+        },
+        {
+          id: "turbo",
+          group: "محرك",
+          short: "تيربو",
+          name: "محرك بنزين تيربو",
+          picture: "turbo",
+          decision: "مناسب عندما نريد قوة جيدة من محرك أصغر، مع قبول تعقيد أعلى.",
+          idea: "العادم يدير التيربو، والتيربو يضغط الهواء داخل المحرك لزيادة القوة.",
+          economy: "تقريباً 10-17 كم/لتر",
+          complexity: "متوسطة إلى عالية",
+          maintenance: "زيت جيد، تبريد، حساسات وضغط هواء",
+          feel: "عزم قوي، وقد يظهر تأخير بسيط",
+          pros: ["قوة أعلى من محرك أصغر", "أداء أفضل في المرتفعات", "استهلاك جيد عند القيادة الهادئة"],
+          cons: ["حرارة وضغط أعلى", "إصلاحات أغلى عند تعطل التيربو", "حساسية أكبر لجودة الصيانة"],
+          video: ["DqWKNuTppmU", "كيف يعمل التيربو؟", "https://www.youtube.com/watch?v=DqWKNuTppmU"]
+        },
+        {
+          id: "auto",
+          group: "ناقل حركة",
+          short: "أوتوماتيك تقليدي",
+          name: "ناقل أوتوماتيكي بتروس كوكبية",
+          picture: "auto",
+          decision: "مناسب للسيارات الأكبر، القطر، والاستخدام الذي يحتاج تحمل عزم عال.",
+          idea: "يستخدم تروساً ثابتة وقوابض داخلية لتغيير النسبة بين المحرك والعجلات.",
+          economy: "يعتمد على المحرك: غالباً 9-15 كم/لتر",
+          complexity: "عالية ميكانيكياً",
+          maintenance: "زيت ناقل الحركة، فلاتر، قوابض، صمامات",
+          feel: "تبديلات واضحة ومألوفة",
+          pros: ["يتحمل العزم العالي", "إحساس قيادة مألوف", "جيد للطرق السريعة والقطر"],
+          cons: ["أجزاء داخلية كثيرة", "إصلاحه قد يكون مكلفاً", "قد تظهر نتعات عند سوء البرمجة أو التآكل"],
+          video: ["u_y1S8C0Hmc", "كيف يعمل الناقل الأوتوماتيكي؟", "https://www.youtube.com/watch?v=u_y1S8C0Hmc"]
+        },
+        {
+          id: "cvt",
+          group: "ناقل حركة",
+          short: "CVT حزام",
+          name: "ناقل CVT بحزام وبكرات",
+          picture: "cvt",
+          decision: "مناسب للاقتصاد والقيادة الهادئة، وليس الخيار الأفضل للأحمال العالية.",
+          idea: "بدلاً من تروس ثابتة، يغير قطر البكرات تدريجياً ليحافظ على كفاءة المحرك.",
+          economy: "تقريباً 13-19 كم/لتر",
+          complexity: "متوسطة إلى عالية",
+          maintenance: "زيت CVT الصحيح، تبريد، متابعة الانزلاق والاهتزاز",
+          feel: "ناعم جداً لكن صوت المحرك قد يبقى ثابتاً",
+          pros: ["اقتصادي في السيارات الصغيرة", "لا توجد تبديلات محسوسة", "يحافظ على سرعة محرك فعالة"],
+          cons: ["بعض السائقين لا يحبون الإحساس", "تحمل عزم محدود نسبياً", "حساس للزيت والحرارة"],
+          video: ["PEq5_b4LWNY", "شرح ناقل CVT", "https://www.youtube.com/watch?v=PEq5_b4LWNY"]
+        },
+        {
+          id: "ecvt",
+          group: "هجين",
+          short: "Toyota eCVT",
+          name: "نظام تويوتا الهجين eCVT",
+          picture: "ecvt",
+          decision: "غالباً أفضل توازن للمدينة والاستخدام المختلط إذا كانت الأولوية للاستهلاك والاعتمادية.",
+          idea: "محرك بنزين مع مولدين/محركات كهربائية وبطارية صغيرة لتقليل الهدر واسترجاع الطاقة.",
+          economy: "تقريباً 19-24 كم/لتر",
+          complexity: "النظام معقد، لكن التروس أبسط من كثير من النواقل",
+          maintenance: "صيانة محرك عادية وفحص نظام هجين وبطارية",
+          feel: "ناعم جداً، وقد لا يرتبط صوت المحرك بسرعة السيارة",
+          pros: ["استهلاك ممتاز في المدينة", "استرجاع طاقة الفرملة", "لا يستخدم حزام CVT تقليدي"],
+          cons: ["تشخيصه يحتاج مختصين", "بطارية وإنفرتر يضيفان تكلفة", "الإحساس قد يكون غير مألوف"],
+          video: ["xg95OlH61lw", "كيف يعمل Hybrid e-CVT؟", "https://www.youtube.com/watch?v=xg95OlH61lw"]
+        },
+        {
+          id: "phev",
+          group: "هجين",
+          short: "PHEV",
+          name: "هجين قابل للشحن",
+          picture: "phev",
+          decision: "ممتاز إذا كان المستخدم يشحن يومياً. غير مقنع إذا لن يتم شحنه بانتظام.",
+          idea: "بطارية أكبر تشغل السيارة كهربائياً لمسافة يومية، ثم يعمل البنزين للرحلات الطويلة.",
+          economy: "30-80 كم كهرباء، ثم 15-23 كم/لتر تقريباً",
+          complexity: "عالية جداً",
+          maintenance: "نظام شحن + نظام هجين + محرك بنزين",
+          feel: "هادئ كهربائياً، ثم يتحول لهجين عند الحاجة",
+          pros: ["قيادة يومية شبه كهربائية", "لا يوجد قلق مدى في السفر", "استهلاك ممتاز عند الشحن المنتظم"],
+          cons: ["يحمل نظامين كاملين", "يفقد قيمته إذا لا يتم شحنه", "وزن وتكلفة أعلى"],
+          video: ["JJ8VpjhNLKY", "كيف يعمل الهجين القابل للشحن؟", "https://www.youtube.com/watch?v=JJ8VpjhNLKY"]
+        },
+        {
+          id: "bev",
+          group: "كهربائي",
+          short: "BEV",
+          name: "سيارة كهربائية بالكامل",
+          picture: "bev",
+          decision: "أفضل تجربة وأقل صيانة ميكانيكية إذا كانت الشواحن والمدى مناسبين للتشغيل.",
+          idea: "بطارية كبيرة ترسل كهرباء لمحرك كهربائي يحرك العجلات مباشرة تقريباً.",
+          economy: "تقريباً 5-8 كم/كWh أو 90-140 MPGe",
+          complexity: "ميكانيكياً منخفضة، كهربائياً عالية",
+          maintenance: "إطارات، فرامل، فلاتر، سوائل تبريد لبعض الأنظمة",
+          feel: "هادئة، سريعة الاستجابة، بلا تبديلات",
+          pros: ["صيانة دورية أقل", "عزم فوري وتجربة راقية", "لا توجد انبعاثات من العادم أثناء القيادة"],
+          cons: ["الشحن أبطأ من تعبئة البنزين", "المدى يتأثر بالبرد والسرعة", "البطارية مكلفة خارج الضمان"],
+          video: ["tJfERzrG-D8", "كيف تعمل السيارة الكهربائية؟", "https://www.youtube.com/watch?v=tJfERzrG-D8"]
+        }
+      ];
+
+      const diagrams = {
+        na: {
+          modes: [
+            ["قيادة", "الوقود والهواء يدخلان للمحرك، ثم تنتقل الحركة عبر الناقل إلى العجلات.", ["fuel", "air", "engine", "trans", "wheels"], [["fuel", "engine", "fuel", "وقود"], ["air", "engine", "air", "هواء"], ["engine", "trans", "mechanical", "عزم"], ["trans", "wheels", "mechanical", "حركة"]]],
+            ["تسارع", "المحرك يحتاج هواء ووقود أكثر، فيرتفع الصوت والاستهلاك.", ["fuel", "air", "engine", "trans", "wheels", "heat"], [["fuel", "engine", "fuel", "وقود أكثر"], ["air", "engine", "air", "هواء أكثر"], ["engine", "trans", "mechanical", "دوران أعلى"], ["trans", "wheels", "mechanical", "تسارع"], ["engine", "heat", "exhaust", "حرارة"]]]
+          ],
+          nodes: [["fuel", "خزان الوقود", "طاقة كيميائية", 80, 120], ["air", "الهواء", "ضغط طبيعي", 80, 270], ["engine", "المحرك", "احتراق", 330, 195], ["trans", "الناقل", "تغيير نسبة", 560, 195], ["wheels", "العجلات", "حركة", 780, 195], ["heat", "حرارة", "فقد", 330, 355]]
+        },
+        turbo: {
+          modes: [
+            ["قيادة هادئة", "يشبه محركاً صغيراً اقتصادياً عندما لا يحتاج السائق قوة عالية.", ["fuel", "air", "compressor", "engine", "trans", "wheels"], [["fuel", "engine", "fuel", "وقود"], ["air", "compressor", "air", "هواء"], ["compressor", "engine", "air", "ضغط خفيف"], ["engine", "trans", "mechanical", "عزم"], ["trans", "wheels", "mechanical", "حركة"]]],
+            ["ضغط التيربو", "العادم يدير التوربين، التوربين يدير الكمبروسر، الهواء يمر عبر الإنتركولر ثم يدخل المحرك.", ["fuel", "air", "compressor", "cooler", "engine", "turbine", "trans", "wheels"], [["engine", "turbine", "exhaust", "عادم"], ["turbine", "compressor", "mechanical", "عمود"], ["air", "compressor", "air", "هواء"], ["compressor", "cooler", "air", "هواء مضغوط"], ["cooler", "engine", "air", "مبرد"], ["fuel", "engine", "fuel", "وقود"], ["engine", "trans", "mechanical", "عزم"], ["trans", "wheels", "mechanical", "حركة"]]]
+          ],
+          nodes: [["fuel", "الوقود", "بنزين", 55, 90], ["air", "فلتر هواء", "دخول", 55, 300], ["compressor", "كمبروسر", "ضغط الهواء", 255, 300], ["cooler", "إنتركولر", "تبريد", 455, 300], ["engine", "محرك", "احتراق مضغوط", 255, 90], ["turbine", "توربين", "من العادم", 455, 90], ["trans", "الناقل", "نسبة", 650, 90], ["wheels", "العجلات", "حركة", 820, 90]]
+        },
+        auto: {
+          modes: [
+            ["انطلاق", "محول العزم يعطي بداية ناعمة قبل أن تتحرك السيارة.", ["engine", "converter", "gears", "shaft", "wheels"], [["engine", "converter", "mechanical", "دوران"], ["converter", "gears", "mechanical", "عزم"], ["gears", "shaft", "mechanical", "نسبة"], ["shaft", "wheels", "mechanical", "حركة"]]],
+            ["تبديل", "القوابض الداخلية تمسك أجزاء مختلفة من التروس لتغيير النسبة.", ["engine", "converter", "clutch", "gears", "shaft", "wheels"], [["engine", "converter", "mechanical", "دوران"], ["clutch", "gears", "mechanical", "اختيار"], ["converter", "gears", "mechanical", "عزم"], ["gears", "shaft", "mechanical", "نسبة جديدة"], ["shaft", "wheels", "mechanical", "حركة"]]]
+          ],
+          nodes: [["engine", "المحرك", "مصدر العزم", 70, 210], ["converter", "محول العزم", "سلاسة", 260, 210], ["clutch", "قوابض", "تحكم", 450, 75], ["gears", "تروس كوكبية", "نسب ثابتة", 450, 210], ["shaft", "عمود خروج", "دفع", 650, 210], ["wheels", "العجلات", "حركة", 820, 210]]
+        },
+        cvt: {
+          modes: [
+            ["انطلاق", "البكرات تعطي نسبة منخفضة: قوة أعلى وسرعة أقل.", ["engine", "pulley1", "belt", "pulley2", "wheels"], [["engine", "pulley1", "mechanical", "دوران"], ["pulley1", "belt", "mechanical", "حزام"], ["belt", "pulley2", "mechanical", "نسبة منخفضة"], ["pulley2", "wheels", "mechanical", "حركة"]]],
+            ["سرعة ثابتة", "النسبة تتغير بسلاسة حتى يقل دوران المحرك ويقل الاستهلاك.", ["engine", "pulley1", "belt", "pulley2", "wheels"], [["engine", "pulley1", "mechanical", "دوران"], ["pulley1", "belt", "mechanical", "حزام"], ["belt", "pulley2", "mechanical", "نسبة عالية"], ["pulley2", "wheels", "mechanical", "حركة"]]]
+          ],
+          nodes: [["engine", "المحرك", "دوران", 80, 210], ["pulley1", "بكرة 1", "قطر متغير", 290, 130], ["belt", "الحزام", "ينقل القوة", 450, 280], ["pulley2", "بكرة 2", "قطر معاكس", 610, 130], ["wheels", "العجلات", "حركة", 805, 210]]
+        },
+        ecvt: {
+          modes: [
+            ["مدينة", "البطارية وMG2 يساعدان العجلات، وMG1 يوازن سرعة المحرك عبر ترس تقسيم الطاقة.", ["fuel", "engine", "split", "mg1", "mg2", "battery", "inverter", "wheels"], [["fuel", "engine", "fuel", "وقود"], ["engine", "split", "mechanical", "حامل"], ["split", "wheels", "mechanical", "حلقة"], ["split", "mg1", "mechanical", "شمس"], ["mg1", "inverter", "electric", "توليد"], ["battery", "inverter", "electric", "مخزون"], ["inverter", "mg2", "electric", "مساعدة"], ["mg2", "wheels", "mechanical", "عزم"]]],
+            ["فرملة", "MG2 يعمل كمولد ويعيد جزءاً من طاقة الحركة إلى البطارية عبر الإنفرتر.", ["wheels", "mg2", "inverter", "battery"], [["wheels", "mg2", "mechanical", "حركة"], ["mg2", "inverter", "electric", "توليد"], ["inverter", "battery", "electric", "شحن"]]]
+          ],
+          nodes: [["fuel", "الوقود", "بنزين", 55, 100], ["engine", "المحرك", "حامل الترس", 225, 100], ["mg1", "MG1", "الشمس/مولد", 430, 45], ["split", "ترس تقسيم", "كوكبي", 430, 190], ["mg2", "MG2", "حلقة/دفع", 635, 190], ["battery", "بطارية HV", "تخزين", 225, 350], ["inverter", "إنفرتر", "تبادل كهرباء", 430, 350], ["wheels", "العجلات", "حركة", 820, 190]]
+        },
+        phev: {
+          modes: [
+            ["كهربائي", "إذا تم الشحن، الكهرباء تمر من البطارية إلى الإنفرتر ثم المحرك، ويبقى محرك البنزين متوقفاً.", ["plug", "charger", "battery", "inverter", "motor", "wheels"], [["plug", "charger", "electric", "AC"], ["charger", "battery", "electric", "DC"], ["battery", "inverter", "electric", "كهرباء"], ["inverter", "motor", "electric", "تحكم"], ["motor", "wheels", "mechanical", "حركة"]]],
+            ["هجين", "بعد نفاد الشحن أو عند طلب قوة أعلى، يعمل محرك البنزين مع المسار الكهربائي عبر ناقل هجين.", ["fuel", "engine", "trans", "battery", "inverter", "motor", "wheels"], [["fuel", "engine", "fuel", "وقود"], ["engine", "trans", "mechanical", "عزم"], ["battery", "inverter", "electric", "مساعدة"], ["inverter", "motor", "electric", "كهرباء"], ["motor", "trans", "mechanical", "دمج"], ["trans", "wheels", "mechanical", "حركة"]]]
+          ],
+          nodes: [["plug", "منفذ شحن", "من الشبكة", 45, 330], ["charger", "شاحن داخلي", "AC إلى DC", 205, 330], ["battery", "بطارية كبيرة", "مدى كهربائي", 365, 330], ["inverter", "إنفرتر", "تحكم", 535, 330], ["motor", "محرك كهربائي", "دفع", 695, 290], ["fuel", "وقود", "بنزين", 45, 105], ["engine", "محرك بنزين", "احتياط", 205, 105], ["trans", "ناقل هجين", "دمج", 535, 145], ["wheels", "العجلات", "حركة", 835, 210]]
+        },
+        bev: {
+          modes: [
+            ["شحن", "الكهرباء من الشبكة تمر عبر الشاحن الداخلي ثم تخزن في بطارية الجر.", ["plug", "charger", "battery"], [["plug", "charger", "electric", "AC"], ["charger", "battery", "electric", "DC"]]],
+            ["قيادة", "البطارية تشغل المحرك الكهربائي، ثم تصل الحركة للعجلات عبر نسبة بسيطة.", ["battery", "inverter", "motor", "gear", "wheels"], [["battery", "inverter", "electric", "كهرباء"], ["inverter", "motor", "electric", "تحكم"], ["motor", "gear", "mechanical", "عزم"], ["gear", "wheels", "mechanical", "حركة"]]],
+            ["فرملة", "المحرك يصبح مولداً ويعيد جزءاً من الطاقة إلى البطارية.", ["wheels", "gear", "motor", "inverter", "battery"], [["wheels", "gear", "mechanical", "حركة"], ["gear", "motor", "mechanical", "دوران"], ["motor", "inverter", "electric", "توليد"], ["inverter", "battery", "electric", "شحن"]]]
+          ],
+          nodes: [["plug", "منفذ شحن", "شبكة", 60, 330], ["charger", "شاحن داخلي", "AC إلى DC", 230, 330], ["battery", "بطارية جر", "طاقة", 230, 220], ["inverter", "إنفرتر", "تحكم", 430, 220], ["motor", "محرك", "عزم", 620, 220], ["gear", "ترس تخفيض", "بسيط", 800, 220], ["wheels", "العجلات", "حركة", 800, 355]]
+        }
+      };
+
+      const rows = [
+        ["مصدر الطاقة", { na: "بنزين", turbo: "بنزين + عادم يشغل التيربو", auto: "يعتمد على المحرك", cvt: "يعتمد على المحرك", ecvt: "بنزين + بطارية صغيرة", phev: "كهرباء + بنزين", bev: "كهرباء فقط" }],
+        ["أفضل استخدام", { na: "بساطة وتكلفة أقل", turbo: "قوة من محرك أصغر", auto: "تحمل وقطر", cvt: "اقتصاد وهدوء", ecvt: "مدينة واستخدام مختلط", phev: "شحن يومي وسفر أحياناً", bev: "شحن متوفر ومدن" }],
+        ["الاستهلاك", map("economy")],
+        ["التعقيد", map("complexity")],
+        ["الصيانة", map("maintenance")],
+        ["إحساس القيادة", map("feel")],
+        ["المخاطرة الأساسية", { na: "كفاءة أقل", turbo: "تعقيد وحرارة", auto: "إصلاح مكلف", cvt: "تحمل وحرارة", ecvt: "مختصون وبطارية", phev: "لا قيمة بلا شحن", bev: "الشحن والمدى" }]
+      ];
+
+      let selected = "ecvt";
+      let modeIndex = 0;
+
+      const tabsEl = document.getElementById("tabs");
+      const detailEl = document.getElementById("techDetail");
+      const modesEl = document.getElementById("modes");
+      const flowEl = document.getElementById("flow");
+      const titleEl = document.getElementById("diagramTitle");
+      const descEl = document.getElementById("diagramDesc");
+
+      function map(key) {
+        return Object.fromEntries(techs.map((tech) => [tech.id, tech[key]]));
+      }
+
+      function esc(value) {
+        return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+      }
+
+      function currentTech() {
+        return techs.find((tech) => tech.id === selected);
+      }
+
+      function render() {
+        const tech = currentTech();
+        const diagram = diagrams[selected];
+        const mode = diagram.modes[modeIndex] || diagram.modes[0];
+
+        tabsEl.innerHTML = techs.map((item) => `
+          <button class="tab ${item.id === selected ? "active" : ""}" type="button" data-id="${item.id}" aria-pressed="${item.id === selected}">
+            <small>${esc(item.group)}</small>
+            ${esc(item.short)}
+          </button>
+        `).join("");
+
+        tabsEl.querySelectorAll("button").forEach((button) => {
+          button.addEventListener("click", () => {
+            selected = button.dataset.id;
+            modeIndex = 0;
+            render();
+          });
+        });
+
+        detailEl.innerHTML = `
+          <div class="tech-visual">${illustration(tech.picture, tech.name)}</div>
+          <div class="tech-body">
+            <div class="kicker">${esc(tech.group)}</div>
+            <h3>${esc(tech.name)}</h3>
+            <div class="decision">${esc(tech.decision)}</div>
+            <p><strong>الفكرة:</strong> ${esc(tech.idea)}</p>
+            <div class="metrics">
+              <div class="metric"><span>الاستهلاك المعتاد</span><strong>${esc(tech.economy)}</strong></div>
+              <div class="metric"><span>التعقيد</span><strong>${esc(tech.complexity)}</strong></div>
+              <div class="metric"><span>الصيانة</span><strong>${esc(tech.maintenance)}</strong></div>
+              <div class="metric"><span>إحساس القيادة</span><strong>${esc(tech.feel)}</strong></div>
+            </div>
+            <div class="pros-cons">
+              <div class="box"><h4>مزايا</h4><ul>${tech.pros.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+              <div class="box"><h4>قيود</h4><ul>${tech.cons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+            </div>
+          </div>
+        `;
+
+        titleEl.textContent = `${tech.short}: ${mode[0]}`;
+        descEl.textContent = mode[1];
+        modesEl.innerHTML = diagram.modes.map((item, index) => `
+          <button class="mode ${index === modeIndex ? "active" : ""}" type="button" data-index="${index}" aria-pressed="${index === modeIndex}">
+            ${esc(item[0])}
+          </button>
+        `).join("");
+
+        modesEl.querySelectorAll("button").forEach((button) => {
+          button.addEventListener("click", () => {
+            modeIndex = Number(button.dataset.index);
+            render();
+          });
+        });
+
+        flowEl.innerHTML = flowSvg(diagram.nodes, mode);
+      }
+
+      function flowSvg(nodes, mode) {
+        const active = new Set(mode[2]);
+        const lines = mode[3];
+        const byId = Object.fromEntries(nodes.map((node) => [node[0], node]));
+        const w = 140;
+        const h = 64;
+
+        const defs = `
+          <defs>
+            ${["fuel", "electric", "mechanical", "exhaust", "air"].map((type) => `
+              <marker id="arrow-${type}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                <path class="${type}" d="M0 0 L10 5 L0 10 z"></path>
+              </marker>
+            `).join("")}
+          </defs>
+        `;
+
+        const paths = lines.map(([fromId, toId, type, label], index) => {
+          const from = byId[fromId];
+          const to = byId[toId];
+          const x1 = from[3] + w / 2;
+          const y1 = from[4] + h / 2;
+          const x2 = to[3] + w / 2;
+          const y2 = to[4] + h / 2;
+          const curve = Math.max(35, Math.abs(x2 - x1) * 0.34);
+          const direction = x2 > x1 ? 1 : -1;
+          const d = `M ${x1} ${y1} C ${x1 + curve * direction} ${y1}, ${x2 - curve * direction} ${y2}, ${x2} ${y2}`;
+          return `
+            <path class="flow ${type}" d="${d}" marker-end="url(#arrow-${type})"></path>
+            <text class="flow-label ${type}" x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 10 - (index % 2) * 7}" text-anchor="middle">${esc(label)}</text>
+          `;
+        }).join("");
+
+        const nodeMarkup = nodes.map(([id, label, sub, x, y]) => `
+          <g class="${active.has(id) ? "active-node" : ""}">
+            <rect class="node" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"></rect>
+            <text class="node-title" x="${x + w / 2}" y="${y + 28}" text-anchor="middle">${esc(label)}</text>
+            <text class="node-sub" x="${x + w / 2}" y="${y + 48}" text-anchor="middle">${esc(sub)}</text>
+          </g>
+        `).join("");
+
+        return `<svg class="flow-svg" viewBox="0 0 1000 500" role="img" aria-label="رسم تدفق الطاقة">${defs}<rect width="1000" height="500" fill="#fbfcfa"></rect>${paths}${nodeMarkup}</svg>`;
+      }
+
+      function renderTable() {
+        const header = `<tr><th>المعيار</th>${techs.map((tech) => `<th>${esc(tech.short)}</th>`).join("")}</tr>`;
+        const body = rows.map(([label, data]) => `
+          <tr>
+            <td>${esc(label)}</td>
+            ${techs.map((tech) => `<td>${esc(data[tech.id])}</td>`).join("")}
+          </tr>
+        `).join("");
+        document.getElementById("comparisonTable").innerHTML = `<table>${header}${body}</table>`;
+      }
+
+      function renderCards() {
+        document.getElementById("cards").innerHTML = techs.map((tech) => `
+          <article class="tech-card">
+            <div class="card-visual">${illustration(tech.picture, tech.name)}</div>
+            <div class="card-body">
+              <div class="kicker">${esc(tech.group)}</div>
+              <h3>${esc(tech.name)}</h3>
+              <p>${esc(tech.decision)}</p>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function renderVideos() {
+        document.getElementById("videosGrid").innerHTML = techs.map((tech) => `
+          <article class="video-card">
+            <div class="video-frame">
+              <iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${esc(tech.video[0])}" title="${esc(tech.video[1])}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+            <div class="video-body">
+              <div class="kicker">${esc(tech.short)}</div>
+              <h3>${esc(tech.video[1])}</h3>
+              <a href="${esc(tech.video[2])}" target="_blank" rel="noopener">فتح الفيديو في YouTube</a>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      function illustration(kind, label) {
+        const title = esc(label);
+        const start = `<svg viewBox="0 0 760 360" role="img" aria-label="${title}" direction="rtl"><rect width="760" height="360" fill="#edf5f2"></rect>`;
+        const end = `</svg>`;
+        const defs = `
+          <defs>
+            <marker id="${kind}-arrow-air" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#246a96"></path></marker>
+            <marker id="${kind}-arrow-fuel" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f6b55"></path></marker>
+            <marker id="${kind}-arrow-electric" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c58d12"></path></marker>
+            <marker id="${kind}-arrow-mech" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#54605d"></path></marker>
+            <marker id="${kind}-arrow-exhaust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#b24a38"></path></marker>
+          </defs>
+        `;
+        const box = (x, y, w, h, main, sub, color = "#54605d", fill = "#fff") => `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill}" stroke="${color}" stroke-width="3"></rect>
+          <text x="${x + w / 2}" y="${y + 27}" text-anchor="middle" font-size="15" font-weight="850" fill="${color}">${main}</text>
+          <text x="${x + w / 2}" y="${y + 48}" text-anchor="middle" font-size="12" font-weight="750" fill="#5d6b66">${sub}</text>
+        `;
+        const line = (d, color, type, width = 7) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#${kind}-arrow-${type})"></path>`;
+        const smallLabel = (x, y, text, color = "#5d6b66") => `<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="850" fill="${color}">${text}</text>`;
+        const wheel = (x, y) => `<circle cx="${x}" cy="${y}" r="30" fill="#17211f"></circle><circle cx="${x}" cy="${y}" r="14" fill="#f6f8f5" stroke="#9eb3ab" stroke-width="6"></circle>`;
+        const drivetrain = `${line("M 585 250 H 650", "#54605d", "mech", 8)}${box(650, 220, 70, 58, "عجلات", "حركة", "#54605d", "#fbfcfa")}${wheel(670, 308)}${wheel(720, 308)}`;
+
+        if (kind === "engine") {
+          return `${start}${defs}
+            ${box(35, 45, 105, 58, "فلتر هواء", "دخول طبيعي", "#246a96", "#f7fbff")}
+            ${box(175, 45, 105, 58, "بوابة هواء", "تحكم الهواء", "#246a96", "#f7fbff")}
+            ${box(315, 45, 115, 58, "مجمع سحب", "هواء للمكابس", "#246a96", "#f7fbff")}
+            ${box(55, 205, 115, 58, "خزان وقود", "بنزين", "#1f6b55", "#f5fbf7")}
+            ${box(315, 205, 115, 58, "بخاخ وقود", "مزج", "#1f6b55", "#f5fbf7")}
+            <rect x="472" y="70" width="112" height="168" rx="10" fill="#fff" stroke="#1f6b55" stroke-width="4"></rect>
+            <text x="528" y="96" text-anchor="middle" font-size="15" font-weight="850" fill="#164b3d">أسطوانة</text>
+            <line x1="498" y1="120" x2="558" y2="120" stroke="#9eb3ab" stroke-width="5"></line>
+            <rect x="500" y="138" width="56" height="34" rx="5" fill="#e7f1f8" stroke="#246a96" stroke-width="3"></rect>
+            <line x1="528" y1="172" x2="528" y2="214" stroke="#54605d" stroke-width="7" stroke-linecap="round"></line>
+            <circle cx="528" cy="224" r="13" fill="#fff5d9" stroke="#c58d12" stroke-width="4"></circle>
+            ${smallLabel(528, 267, "شرارة + احتراق إلى دوران", "#164b3d")}
+            ${box(615, 82, 110, 58, "عادم", "محفز/كاتم", "#b24a38", "#fff7f5")}
+            ${box(615, 202, 110, 58, "ناقل حركة", "نسبة للعجلات", "#54605d", "#fbfcfa")}
+            ${line("M 140 74 H 175", "#246a96", "air")}
+            ${line("M 280 74 H 315", "#246a96", "air")}
+            ${line("M 430 74 C 455 75 458 104 472 116", "#246a96", "air")}
+            ${line("M 170 234 H 315", "#1f6b55", "fuel")}
+            ${line("M 430 234 C 458 232 458 172 472 154", "#1f6b55", "fuel")}
+            ${line("M 584 128 H 615", "#b24a38", "exhaust")}
+            ${line("M 584 224 H 615", "#54605d", "mech", 8)}
+            ${line("M 725 232 H 744", "#54605d", "mech", 8)}
+            ${smallLabel(380, 320, "مخطط أدق: الهواء والوقود والشرارة داخل الأسطوانة ثم عزم إلى الناقل", "#164b3d")}
+          ${end}`;
+        }
+
+        if (kind === "turbo") {
+          return `${start}${defs}
+            ${box(34, 48, 92, 56, "فلتر", "هواء", "#246a96", "#f7fbff")}
+            <circle cx="190" cy="78" r="42" fill="#fff" stroke="#246a96" stroke-width="5"></circle>
+            <path d="M190 43 C226 60 220 101 186 116 C160 125 141 97 154 70 C161 57 173 48 190 43 Z" fill="#e7f1f8" stroke="#246a96" stroke-width="3"></path>
+            ${smallLabel(190, 138, "كمبروسر", "#246a96")}
+            ${box(290, 48, 110, 56, "إنتركولر", "تبريد الهواء", "#246a96", "#f7fbff")}
+            ${box(455, 82, 115, 72, "محرك", "هواء مضغوط", "#1f6b55", "#fff")}
+            <circle cx="190" cy="230" r="42" fill="#fff" stroke="#b24a38" stroke-width="5"></circle>
+            <path d="M190 195 C226 212 220 253 186 268 C160 277 141 249 154 222 C161 209 173 200 190 195 Z" fill="#fff0ee" stroke="#b24a38" stroke-width="3"></path>
+            ${smallLabel(190, 292, "توربين العادم", "#b24a38")}
+            <line x1="190" y1="120" x2="190" y2="188" stroke="#54605d" stroke-width="6" stroke-dasharray="8 8"></line>
+            ${box(320, 205, 112, 56, "خزان وقود", "بنزين", "#1f6b55", "#f5fbf7")}
+            ${box(610, 84, 105, 58, "ناقل", "للعجلات", "#54605d", "#fbfcfa")}
+            ${line("M 126 76 H 148", "#246a96", "air")}
+            ${line("M 232 76 H 290", "#246a96", "air")}
+            ${line("M 400 76 C 430 76 430 113 455 118", "#246a96", "air")}
+            ${line("M 432 233 C 465 220 462 160 455 133", "#1f6b55", "fuel")}
+            ${line("M 570 128 H 610", "#54605d", "mech", 8)}
+            ${line("M 570 137 C 620 190 450 295 235 235", "#b24a38", "exhaust", 7)}
+            ${line("M 148 230 H 75", "#b24a38", "exhaust", 7)}
+            <path d="M 240 230 C 290 220 335 215 376 223" fill="none" stroke="#b24a38" stroke-width="4" stroke-dasharray="8 8"></path>
+            ${smallLabel(332, 315, "المسار الحقيقي: عادم إلى توربين إلى كمبروسر إلى إنتركولر إلى محرك", "#1d5274")}
+          ${end}`;
+        }
+
+        if (kind === "auto") {
+          return `${start}${defs}
+            ${box(35, 154, 95, 58, "محرك", "عزم", "#1f6b55", "#f5fbf7")}
+            <circle cx="218" cy="184" r="54" fill="#fff" stroke="#54605d" stroke-width="5"></circle>
+            <circle cx="218" cy="184" r="34" fill="none" stroke="#c58d12" stroke-width="4" stroke-dasharray="12 8"></circle>
+            <circle cx="218" cy="184" r="16" fill="#e7f1f8" stroke="#246a96" stroke-width="3"></circle>
+            ${smallLabel(218, 260, "محول عزم: مضخة + توربين + ستاتور", "#54605d")}
+            ${box(328, 62, 120, 56, "مضخة زيت", "ضغط هيدروليكي", "#246a96", "#f7fbff")}
+            ${box(500, 62, 120, 56, "صندوق صمامات", "أوامر التبديل", "#246a96", "#f7fbff")}
+            <circle cx="454" cy="195" r="62" fill="#fff" stroke="#54605d" stroke-width="5"></circle>
+            <circle cx="454" cy="195" r="20" fill="#fff5d9" stroke="#c58d12" stroke-width="4"></circle>
+            <circle cx="454" cy="154" r="14" fill="#e7f1f8" stroke="#246a96" stroke-width="3"></circle>
+            <circle cx="492" cy="210" r="14" fill="#e7f1f8" stroke="#246a96" stroke-width="3"></circle>
+            <circle cx="416" cy="210" r="14" fill="#e7f1f8" stroke="#246a96" stroke-width="3"></circle>
+            <path d="M392 195 A62 62 0 0 0 516 195" fill="none" stroke="#b24a38" stroke-width="5"></path>
+            ${smallLabel(454, 282, "تروس كوكبية: شمس + كواكب + حلقة", "#54605d")}
+            ${box(630, 154, 95, 58, "خرج", "دفرنس/عجلات", "#54605d", "#fbfcfa")}
+            ${line("M 130 184 H 164", "#54605d", "mech", 8)}
+            ${line("M 272 184 H 392", "#54605d", "mech", 8)}
+            ${line("M 516 184 H 630", "#54605d", "mech", 8)}
+            ${line("M 388 118 C 395 140 410 154 430 164", "#246a96", "air", 4)}
+            ${line("M 560 118 C 550 145 520 155 490 166", "#246a96", "air", 4)}
+            ${smallLabel(380, 322, "النظام أدق من ترس واحد: محول عزم + هيدروليك + قوابض + عدة تروس كوكبية", "#54605d")}
+          ${end}`;
+        }
+
+        if (kind === "cvt") {
+          return `${start}${defs}
+            ${box(35, 152, 95, 58, "محرك", "دوران", "#1f6b55", "#f5fbf7")}
+            ${box(158, 152, 95, 58, "قابض/محول", "انطلاق", "#54605d", "#fbfcfa")}
+            <polygon points="330,78 382,160 330,242 300,242 352,160 300,78" fill="#fff" stroke="#246a96" stroke-width="5"></polygon>
+            <polygon points="525,78 473,160 525,242 555,242 503,160 555,78" fill="#fff" stroke="#246a96" stroke-width="5"></polygon>
+            <circle cx="340" cy="160" r="16" fill="#fff5d9" stroke="#c58d12" stroke-width="4"></circle>
+            <circle cx="515" cy="160" r="16" fill="#fff5d9" stroke="#c58d12" stroke-width="4"></circle>
+            <path d="M340 88 C390 45 465 45 515 88" fill="none" stroke="#54605d" stroke-width="13" stroke-linecap="round"></path>
+            <path d="M340 232 C390 275 465 275 515 232" fill="none" stroke="#54605d" stroke-width="13" stroke-linecap="round"></path>
+            ${smallLabel(340, 62, "بكرة أولية", "#246a96")}
+            ${smallLabel(515, 62, "بكرة ثانوية", "#246a96")}
+            ${box(382, 285, 105, 46, "ضغط زيت", "يحرك البكرات", "#246a96", "#f7fbff")}
+            ${box(622, 152, 95, 58, "دفرنس", "للعجلات", "#54605d", "#fbfcfa")}
+            ${line("M 130 181 H 158", "#54605d", "mech", 8)}
+            ${line("M 253 181 H 304", "#54605d", "mech", 8)}
+            ${line("M 555 181 H 622", "#54605d", "mech", 8)}
+            ${line("M 435 285 V 238", "#246a96", "air", 4)}
+            ${smallLabel(380, 322, "الحقيقة المهمة: لا توجد تروس ثابتة؛ قطر كل بكرة يتغير عكس الأخرى", "#1d5274")}
+          ${end}`;
+        }
+
+        if (kind === "ecvt") {
+          return `${start}${defs}
+            ${box(35, 116, 95, 58, "محرك", "بنزين", "#1f6b55", "#f5fbf7")}
+            <circle cx="292" cy="145" r="66" fill="#fff" stroke="#54605d" stroke-width="5"></circle>
+            <circle cx="292" cy="145" r="19" fill="#fff5d9" stroke="#c58d12" stroke-width="4"></circle>
+            <circle cx="292" cy="101" r="13" fill="#e7f1f8" stroke="#246a96" stroke-width="3"></circle>
+            <circle cx="334" cy="159" r="13" fill="#e7f1f8" stroke="#246a96" stroke-width="3"></circle>
+            <circle cx="250" cy="159" r="13" fill="#e7f1f8" stroke="#246a96" stroke-width="3"></circle>
+            ${smallLabel(292, 230, "تقسيم الطاقة: شمس MG1، حامل المحرك، حلقة MG2", "#54605d")}
+            ${box(252, 28, 80, 48, "MG1", "مولد/بادئ", "#c58d12", "#fff8df")}
+            ${box(470, 116, 90, 58, "MG2", "يدفع العجلات", "#c58d12", "#fff8df")}
+            ${box(210, 285, 112, 48, "بطارية HV", "مخزن صغير", "#c58d12", "#fff8df")}
+            ${box(390, 285, 105, 48, "إنفرتر", "تبادل الطاقة", "#c58d12", "#fff8df")}
+            ${box(620, 116, 105, 58, "دفرنس", "العجلات", "#54605d", "#fbfcfa")}
+            ${line("M 130 145 H 226", "#54605d", "mech", 8)}
+            ${line("M 292 79 V 76", "#c58d12", "electric", 5)}
+            ${line("M 358 145 H 470", "#54605d", "mech", 8)}
+            ${line("M 560 145 H 620", "#54605d", "mech", 8)}
+            ${line("M 322 309 H 390", "#c58d12", "electric", 6)}
+            ${line("M 442 285 C 442 235 480 210 510 174", "#c58d12", "electric", 6)}
+            ${line("M 390 296 C 335 260 300 140 292 79", "#c58d12", "electric", 5)}
+            ${smallLabel(380, 350, "هذا ليس CVT حزام: هو ترس كوكبي + MG1 + MG2 + إنفرتر + بطارية", "#164b3d")}
+          ${end}`;
+        }
+
+        if (kind === "phev") {
+          return `${start}${defs}
+            ${box(32, 245, 90, 52, "منفذ شحن", "AC", "#246a96", "#f7fbff")}
+            ${box(162, 245, 105, 52, "شاحن داخلي", "AC إلى DC", "#246a96", "#f7fbff")}
+            ${box(310, 245, 120, 52, "بطارية كبيرة", "مدى كهربائي", "#c58d12", "#fff8df")}
+            ${box(470, 245, 100, 52, "إنفرتر", "تحكم", "#c58d12", "#fff8df")}
+            ${box(620, 210, 95, 58, "محرك كهربائي", "دفع/استرجاع", "#c58d12", "#fff8df")}
+            ${box(32, 70, 90, 52, "وقود", "بنزين", "#1f6b55", "#f5fbf7")}
+            ${box(180, 70, 112, 58, "محرك بنزين", "للرحلات", "#1f6b55", "#f5fbf7")}
+            ${box(430, 98, 115, 58, "ناقل هجين", "دمج/قابض", "#54605d", "#fbfcfa")}
+            ${box(620, 98, 95, 58, "عجلات", "حركة", "#54605d", "#fbfcfa")}
+            ${line("M 122 271 H 162", "#246a96", "air", 6)}
+            ${line("M 267 271 H 310", "#c58d12", "electric", 6)}
+            ${line("M 430 271 H 470", "#c58d12", "electric", 6)}
+            ${line("M 570 271 H 620", "#c58d12", "electric", 6)}
+            ${line("M 122 96 H 180", "#1f6b55", "fuel", 6)}
+            ${line("M 292 99 H 430", "#54605d", "mech", 8)}
+            ${line("M 545 127 H 620", "#54605d", "mech", 8)}
+            ${line("M 668 210 V 156", "#54605d", "mech", 8)}
+            <path d="M 660 210 C 590 330 410 325 370 297" fill="none" stroke="#c58d12" stroke-width="4" stroke-dasharray="8 8" marker-end="url(#${kind}-arrow-electric)"></path>
+            ${smallLabel(380, 340, "PHEV = مسار كهربائي كامل + مسار بنزين كامل داخل سيارة واحدة", "#61470a")}
+          ${end}`;
+        }
+
+        return `${start}${defs}
+          ${box(34, 252, 90, 52, "منفذ شحن", "AC/DC", "#246a96", "#f7fbff")}
+          ${box(164, 252, 105, 52, "شاحن داخلي", "AC إلى DC", "#246a96", "#f7fbff")}
+          ${box(310, 225, 130, 80, "بطارية جر", "طاقة رئيسية", "#c58d12", "#fff8df")}
+          <line x1="336" y1="244" x2="336" y2="286" stroke="#c58d12" stroke-width="5"></line>
+          <line x1="372" y1="244" x2="372" y2="286" stroke="#c58d12" stroke-width="5"></line>
+          <line x1="408" y1="244" x2="408" y2="286" stroke="#c58d12" stroke-width="5"></line>
+          ${box(485, 225, 105, 62, "إنفرتر", "DC إلى AC", "#c58d12", "#fff8df")}
+          ${box(638, 225, 90, 62, "محرك", "دفع", "#246a96", "#f7fbff")}
+          ${box(638, 118, 90, 52, "تخفيض", "ترس واحد", "#54605d", "#fbfcfa")}
+          ${box(485, 70, 105, 52, "DC/DC", "بطارية 12V", "#c58d12", "#fff8df")}
+          ${box(310, 70, 130, 52, "تبريد", "بطارية/موتور", "#246a96", "#f7fbff")}
+          ${line("M 124 278 H 164", "#246a96", "air", 6)}
+          ${line("M 269 278 H 310", "#c58d12", "electric", 6)}
+          ${line("M 440 264 H 485", "#c58d12", "electric", 6)}
+          ${line("M 590 256 H 638", "#c58d12", "electric", 6)}
+          ${line("M 683 225 V 170", "#54605d", "mech", 8)}
+          ${line("M 638 143 H 600", "#54605d", "mech", 8)}
+          ${line("M 440 244 C 485 180 500 135 520 122", "#c58d12", "electric", 5)}
+          <path d="M 638 144 C 520 30 370 40 362 70" fill="none" stroke="#246a96" stroke-width="4" stroke-dasharray="8 8"></path>
+          ${smallLabel(380, 340, "كهربائية بالكامل = شحن إلى بطارية جر إلى إنفرتر إلى محرك إلى ترس تخفيض إلى عجلات", "#61470a")}
+        ${end}`;
+      }
+
+      render();
+      renderTable();
+      renderCards();
+      renderVideos();
+    </script>
+  </body>
+</html>
